@@ -50,6 +50,13 @@ export const workSystems: WorkSystem[] = [
 
 export const projects: Project[] = [
 	{
+		name: 'bytetrack-rs',
+		language: 'Rust',
+		description:
+			'Pure Rust ByteTrack multi-object tracker with zero runtime dependencies and PyO3 Python bindings. 120x to 160x faster than Python ByteTrack.',
+		url: 'https://github.com/agnanp/bytetrack-rs'
+	},
+	{
 		name: 'praydo',
 		language: 'TypeScript',
 		description:

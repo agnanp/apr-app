@@ -121,9 +121,7 @@
 
 	<div class="project-grid">
 		{#each filteredProjects as project (project.name)}
-			<article
-				class={['project-card', { featured: selectedLanguage === 'All' && Boolean(project.highlight) }]}
-			>
+			<article class="project-card">
 				<div class="card-top">
 					<div class="lang-tag">
 						<span
@@ -426,10 +424,6 @@
 		transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 	}
 
-	.project-card.featured {
-		grid-column: span 2;
-	}
-
 	.project-card:hover {
 		border-color: var(--border-strong);
 		transform: translateY(-2px);
@@ -595,10 +589,6 @@
 		.project-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-
-		.project-card.featured {
-			grid-column: span 2;
-		}
 	}
 
 	@media (max-width: 720px) {
@@ -624,10 +614,6 @@
 
 		.project-grid {
 			grid-template-columns: 1fr;
-		}
-
-		.project-card.featured {
-			grid-column: span 1;
 		}
 	}
 </style>
