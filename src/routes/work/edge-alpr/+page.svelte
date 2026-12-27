@@ -160,16 +160,7 @@
 	</section>
 
 	<footer class="cs-footer">
-		<p class="cs-footer-note">
-			Want to see public code from this stack? Check out
-			<a href="https://github.com/agnanp/bytetrack-rs" target="_blank" rel="noopener noreferrer">
-				bytetrack-rs<span class="sr-only"> (opens in new tab)</span>
-			</a>
-			(Rust object tracking) or
-			<a href="https://github.com/agnanp/tauri-ai-tools" target="_blank" rel="noopener noreferrer">
-				tauri-ai-tools<span class="sr-only"> (opens in new tab)</span>
-			</a>.
-		</p>
+		<a class="back-link" href="/#work">← Back to portfolio</a>
 		<a class="back-link" href="/#contact">Get in touch →</a>
 	</footer>
 </article>
@@ -395,29 +386,6 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-	}
-
-	.cs-footer-note {
-		margin: 0;
-		font-size: 0.92rem;
-		color: var(--text-muted);
-	}
-
-	.cs-footer-note a {
-		color: var(--accent);
-		text-decoration: underline;
-	}
-
-	.sr-only {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
-		border: 0;
 	}
 
 	@media (max-width: 760px) {
