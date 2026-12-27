@@ -24,4 +24,6 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 .gemini/
-.impeccable/
+.impeccable/config.local.json
+
+.impeccable/shots/

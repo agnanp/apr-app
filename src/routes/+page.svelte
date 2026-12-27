@@ -3,6 +3,7 @@
 		LANGUAGES,
 		LANGUAGE_COLORS,
 		projects,
+		workSystems,
 		type LanguageFilter
 	} from '#lib';
 
@@ -16,22 +17,22 @@
 
 	const focusAreas = [
 		{
-			title: 'Desktop & Systems',
+			title: 'Edge AI and computer vision',
 			summary:
-				'Native-feeling cross-platform desktop apps, Linux input/display tooling, and low-latency remote workflows.',
-			stack: ['Rust', 'Tauri v2', 'Linux evdev / Wayland', 'WebRTC']
+				'Real-time inference pipelines, object tracking, and model tuning for CPU and GPU edge devices.',
+			stack: ['Rust', 'Python', 'YOLOv9', 'ONNX', 'OpenVINO']
 		},
 		{
-			title: 'Developer Tooling',
+			title: 'Hardware and desktop systems',
 			summary:
-				'MCP servers, static analyzers, CLIs, and editor integrations that shorten feedback loops.',
-			stack: ['TypeScript', 'Python', 'MCP', 'CLI']
+				'Reliable kiosks, cross-platform desktop apps, Linux input tools, and embedded field devices.',
+			stack: ['Rust', 'Tauri v2', 'Svelte 5', 'Linux']
 		},
 		{
-			title: 'Web & Edge',
+			title: 'Developer tooling and web',
 			summary:
-				'Fast, minimal web applications with clean reactivity and zero unnecessary runtime weight.',
-			stack: ['Svelte 5', 'SvelteKit', 'Cloudflare Workers']
+				'MCP servers, static analyzers, CLIs, and minimal web apps built for fast feedback.',
+			stack: ['TypeScript', 'SvelteKit', 'Cloudflare Workers', 'MCP']
 		}
 	];
 
@@ -41,7 +42,8 @@
 <section class="hero" aria-labelledby="hero-heading">
 	<h1 id="hero-heading">Agnan Primahardika</h1>
 	<p class="tagline">
-		Software engineer building desktop apps, Linux tools, and developer tooling.
+		Systems and AI engineer building edge computer vision, hardware kiosks, and Linux developer
+		tools.
 	</p>
 
 	<div class="hero-meta">
@@ -50,7 +52,7 @@
 	</div>
 
 	<div class="hero-actions">
-		<a class="btn btn-primary" href="#projects">View Projects</a>
+		<a class="btn btn-primary" href="mailto:agnan.primahardika@gmail.com">Get in touch</a>
 		<a
 			class="btn btn-secondary"
 			href="https://github.com/agnanp"
@@ -63,6 +65,36 @@
 				<path d="M7 7h10v10" />
 			</svg>
 		</a>
+	</div>
+</section>
+
+<section id="work" class="section" aria-labelledby="work-heading">
+	<div class="section-header">
+		<div>
+			<h2 id="work-heading">Selected work</h2>
+			<p class="section-subtitle">
+				Production systems built for edge hardware and field deployments.
+			</p>
+		</div>
+	</div>
+
+	<div class="work-list">
+		{#each workSystems as work (work.title)}
+			<article class="work-row">
+				<div class="work-aside">
+					<span class="work-domain">{work.domain}</span>
+				</div>
+				<div class="work-body">
+					<h3>{work.title}</h3>
+					<p class="work-summary">{work.summary}</p>
+					<ul class="stack-list">
+						{#each work.stack as tech (tech)}
+							<li>{tech}</li>
+						{/each}
+					</ul>
+				</div>
+			</article>
+		{/each}
 	</div>
 </section>
 
@@ -131,9 +163,9 @@
 <section id="about" class="section" aria-labelledby="about-heading">
 	<div class="section-header">
 		<div>
-			<h2 id="about-heading">About &amp; Stack</h2>
+			<h2 id="about-heading">About and stack</h2>
 			<p class="section-subtitle">
-				Focused on small, dependable software that respects the user's machine.
+				Small, reliable software that respects the user's machine.
 			</p>
 		</div>
 	</div>
@@ -158,7 +190,7 @@
 		<div>
 			<h2 id="contact-heading">Get in touch</h2>
 			<p class="section-subtitle">
-				Open to interesting engineering problems, tooling collaborations, and a quick hello.
+				Open to engineering work, tooling collaborations, or a quick hello.
 			</p>
 		</div>
 
@@ -213,10 +245,11 @@
 
 	h1 {
 		margin: 0;
-		font-size: clamp(2.25rem, 5vw, 3.4rem);
-		font-weight: 700;
-		letter-spacing: -0.035em;
-		line-height: 1.1;
+		font-family: var(--font-display);
+		font-size: clamp(2.85rem, 6.5vw, 4.5rem);
+		font-weight: 400;
+		letter-spacing: -0.02em;
+		line-height: 1.04;
 		text-wrap: balance;
 	}
 
@@ -294,9 +327,12 @@
 
 	h2 {
 		margin: 0;
-		font-size: 1.5rem;
-		font-weight: 700;
-		letter-spacing: -0.025em;
+		font-family: var(--font-display);
+		font-size: clamp(1.8rem, 3vw, 2.2rem);
+		font-weight: 400;
+		letter-spacing: -0.015em;
+		line-height: 1.15;
+		text-wrap: balance;
 	}
 
 	.section-subtitle {
@@ -332,6 +368,45 @@
 		background: var(--accent-soft);
 		border-color: var(--accent);
 		color: var(--accent);
+	}
+
+	.work-list {
+		display: flex;
+		flex-direction: column;
+		border-top: 1px solid var(--border);
+	}
+
+	.work-row {
+		display: grid;
+		grid-template-columns: 14rem minmax(0, 1fr);
+		gap: 0.75rem 2rem;
+		padding: 1.65rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.work-aside {
+		padding-top: 0.2rem;
+	}
+
+	.work-body h3 {
+		margin: 0;
+		font-size: 1.1rem;
+		font-weight: 600;
+		letter-spacing: -0.015em;
+	}
+
+	.work-domain {
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		color: var(--text-muted);
+	}
+
+	.work-summary {
+		margin: 0.5rem 0 1rem;
+		max-width: 62ch;
+		font-size: 0.93rem;
+		color: var(--text-muted);
+		line-height: 1.6;
 	}
 
 	.project-grid {
@@ -442,15 +517,13 @@
 
 	.about-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-		gap: 1rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
 	}
 
 	.about-card {
-		padding: 1.25rem;
-		border-radius: var(--radius);
-		border: 1px solid var(--border);
-		background: var(--bg-elevated);
+		padding-top: 1.15rem;
+		border-top: 1px solid var(--border-strong);
 	}
 
 	.about-card h3 {
@@ -525,6 +598,18 @@
 
 		.project-card.featured {
 			grid-column: span 2;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.work-row {
+			grid-template-columns: 1fr;
+			gap: 0.35rem;
+		}
+
+		.about-grid {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
 		}
 	}
 

@@ -32,9 +32,10 @@
 		<a class="brand" href="/">apr.my.id</a>
 		<div class="nav-right">
 			<ul class="nav-links">
+				<li><a href="#work">Work</a></li>
 				<li><a href="#projects">Projects</a></li>
-				<li><a href="#about">About</a></li>
-				<li><a href="#contact">Contact</a></li>
+				<li class="nav-hide-sm"><a href="#about">About</a></li>
+				<li class="nav-hide-sm"><a href="#contact">Contact</a></li>
 			</ul>
 			<button
 				type="button"
@@ -76,6 +77,7 @@
 		--accent-soft: rgba(245, 158, 11, 0.14);
 		--accent-secondary: #2dd4bf;
 		--accent-secondary-soft: rgba(45, 212, 191, 0.12);
+		--font-display: 'Instrument Serif', Georgia, serif;
 		--font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 		--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 		--max-width: 58rem;
@@ -266,6 +268,11 @@
 
 		.site-main {
 			padding: 0 1rem 4rem;
+		}
+	}
+	@media (max-width: 540px) {
+		.nav-hide-sm {
+			display: none;
 		}
 	}
 </style>

@@ -17,12 +17,43 @@ export const LANGUAGE_COLORS: Record<ProjectLanguage, string> = {
 	Python: '#3b82f6'
 };
 
+export interface WorkSystem {
+	title: string;
+	domain: string;
+	summary: string;
+	stack: string[];
+}
+
+export const workSystems: WorkSystem[] = [
+	{
+		title: 'Edge ALPR and computer vision',
+		domain: 'Production · Edge AI',
+		summary:
+			'License plate recognition pipelines running on CPU and GPU. Includes Rust object tracking, vehicle classification, and multi-camera video analytics.',
+		stack: ['Rust', 'Python', 'YOLOv9', 'ONNX', 'OpenVINO', 'ByteTrack']
+	},
+	{
+		title: 'Unattended kiosk and hardware systems',
+		domain: 'Production · Desktop and hardware',
+		summary:
+			'Entry and exit gate apps for unattended and staffed lanes. Connects serial printers, QRIS and prepaid readers, and local-first SQLite sync.',
+		stack: ['Rust', 'Tauri', 'Svelte', 'SQLite', 'ESC/POS']
+	},
+	{
+		title: 'Embedded and IoT field systems',
+		domain: 'Production · Embedded Linux',
+		summary:
+			'Unattended sensor devices for field sites. Handles hardware I/O, automated health checks, and recovery on constrained Linux boards.',
+		stack: ['Raspberry Pi', 'Python', 'Linux', 'GPIO']
+	}
+];
+
 export const projects: Project[] = [
 	{
 		name: 'praydo',
 		language: 'TypeScript',
 		description:
-			'Cross-platform desktop application for Muslim prayer times — simple, modern, and built to pray on time.',
+			'Cross-platform desktop app for Muslim prayer times. Simple, modern, and built to help you pray on time.',
 		url: 'https://github.com/agnanp/praydo',
 		highlight: '4★'
 	},
@@ -30,7 +61,7 @@ export const projects: Project[] = [
 		name: 'weftdesk',
 		language: 'Rust',
 		description:
-			'Browser-based Linux remote desktop over Tailscale and WebRTC — no client app, no open ports.',
+			'Browser-based Linux remote desktop over Tailscale and WebRTC. No client app and no open ports.',
 		url: 'https://github.com/agnanp/weftdesk'
 	},
 	{
@@ -43,14 +74,14 @@ export const projects: Project[] = [
 		name: 'linux-mouse-debounce',
 		language: 'Python',
 		description:
-			'Lightweight Linux evdev/uinput mouse debouncer that stops double-clicking and dropped drags on Wayland and X11.',
+			'Lightweight Linux evdev and uinput mouse debouncer. Stops double-clicking and dropped drags on Wayland and X11.',
 		url: 'https://github.com/agnanp/linux-mouse-debounce'
 	},
 	{
 		name: 'evomem-antigravity',
 		language: 'Python',
 		description:
-			'Hybrid persistent memory for Antigravity CLI using evomem with automatic recall hooks.',
+			'Persistent memory for Antigravity CLI built on evomem, with automatic recall hooks.',
 		url: 'https://github.com/agnanp/evomem-antigravity'
 	}
 ];
