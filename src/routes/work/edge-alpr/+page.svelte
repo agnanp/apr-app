@@ -16,7 +16,7 @@
 
 	<header class="cs-header">
 		<p class="cs-meta">Case study · Production edge AI and desktop systems</p>
-		<h1>Reading license plates in 15–35 ms without a GPU</h1>
+		<h1>Reading license plates in 15 to 35 ms without a GPU</h1>
 		<p class="cs-lead">
 			Parking gates need to open fast, even at night, in the rain, or when the internet goes down.
 			I rebuilt our license plate reader and kiosk software to run on a standard office PC instead
@@ -27,7 +27,7 @@
 	<section class="spec-strip" aria-label="Key results">
 		<div class="spec-cell">
 			<span class="spec-label">Reading speed</span>
-			<strong class="spec-value">15–35 ms</strong>
+			<strong class="spec-value">15 to 35 ms</strong>
 			<span class="spec-note">Faster than a blink of an eye</span>
 		</div>
 		<div class="spec-cell">
@@ -37,7 +37,7 @@
 		</div>
 		<div class="spec-cell">
 			<span class="spec-label">Reliability</span>
-			<strong class="spec-value">100% Offline</strong>
+			<strong class="spec-value">100% offline</strong>
 			<span class="spec-note">Works even if internet drops</span>
 		</div>
 		<div class="spec-cell">
@@ -50,15 +50,15 @@
 	<section class="cs-section" aria-labelledby="how-it-works">
 		<h2 id="how-it-works">How the gate works, start to finish</h2>
 		<p class="section-intro">
-			Everything happens locally on the gate PC in five steps — no cloud round-trip and no waiting
-			for a remote server.
+			Everything happens locally on the gate PC in five steps. There is no waiting for a remote
+			cloud server.
 		</p>
 
 		<div class="pipeline-wrap" role="img" aria-label="Five-step gate flow: Camera captures car, AI reads plate locally, System checks plate and local database, Gate opens and prints ticket, Kiosk screen shows live status">
 			<svg class="pipeline-svg" viewBox="0 0 880 120" fill="none" xmlns="http://www.w3.org/2000/svg">
 				<!-- Step 1 -->
 				<rect x="4" y="16" width="150" height="88" rx="10" class="node-box" />
-				<text x="18" y="42" class="node-step">01 · INPUT</text>
+				<text x="18" y="42" class="node-step">Step 1 · Input</text>
 				<text x="18" y="65" class="node-title">Gate camera</text>
 				<text x="18" y="85" class="node-desc">Captures car at lane</text>
 
@@ -67,16 +67,16 @@
 
 				<!-- Step 2 -->
 				<rect x="184" y="16" width="150" height="88" rx="10" class="node-box node-accent" />
-				<text x="198" y="42" class="node-step node-step-accent">02 · EDGE AI</text>
+				<text x="198" y="42" class="node-step node-step-accent">Step 2 · Edge AI</text>
 				<text x="198" y="65" class="node-title">Plate reader</text>
-				<text x="198" y="85" class="node-desc">OpenVINO INT8 on CPU</text>
+				<text x="198" y="85" class="node-desc">OpenVINO on CPU</text>
 
 				<path d="M338 60 H360" class="flow-line" />
 				<path d="M355 55 L361 60 L355 65" class="flow-line" />
 
 				<!-- Step 3 -->
 				<rect x="364" y="16" width="150" height="88" rx="10" class="node-box" />
-				<text x="378" y="42" class="node-step">03 · CHECK</text>
+				<text x="378" y="42" class="node-step">Step 3 · Check</text>
 				<text x="378" y="65" class="node-title">Validation</text>
 				<text x="378" y="85" class="node-desc">Plate rules and SQLite</text>
 
@@ -85,7 +85,7 @@
 
 				<!-- Step 4 -->
 				<rect x="544" y="16" width="150" height="88" rx="10" class="node-box" />
-				<text x="558" y="42" class="node-step">04 · HARDWARE</text>
+				<text x="558" y="42" class="node-step">Step 4 · Hardware</text>
 				<text x="558" y="65" class="node-title">Gate and printer</text>
 				<text x="558" y="85" class="node-desc">Opens arm and prints</text>
 
@@ -94,7 +94,7 @@
 
 				<!-- Step 5 -->
 				<rect x="724" y="16" width="152" height="88" rx="10" class="node-box" />
-				<text x="738" y="42" class="node-step">05 · SCREEN</text>
+				<text x="738" y="42" class="node-step">Step 5 · Screen</text>
 				<text x="738" y="65" class="node-title">Kiosk display</text>
 				<text x="738" y="85" class="node-desc">Live status for staff</text>
 			</svg>
@@ -112,26 +112,26 @@
 			<div class="decision-row">
 				<h3>Standard CPU instead of a GPU or cloud</h3>
 				<p>
-					We trimmed the AI model to focus only on license plates and compressed it to INT8 with
-					Intel OpenVINO. That removed the need for expensive GPU cards and avoided cloud internet
-					delays or monthly per-request fees.
+					We trimmed the AI model to focus only on license plates and compressed it to a smaller
+					format (INT8) with Intel OpenVINO. That removed the need for expensive GPU cards, cloud
+					delays, and monthly per-request fees.
 				</p>
 			</div>
 
 			<div class="decision-row">
 				<h3>Rust and Tauri instead of heavier desktop frameworks</h3>
 				<p>
-					Gate PCs run 24/7 on modest hardware. Rust keeps memory use low and isolates heavy AI math
-					on a dedicated thread, so the network API and touchscreen stay responsive under load.
+					Gate PCs run day and night on modest hardware. Rust keeps memory use low and runs heavy AI
+					math on a separate background process, so the touchscreen stays responsive under load.
 				</p>
 			</div>
 
 			<div class="decision-row">
 				<h3>Save locally first, sync when online</h3>
 				<p>
-					Every entry, exit, and payment is stored in a local SQLite database immediately. If the
-					site loses internet, the barrier still opens normally and data syncs automatically once
-					the connection returns.
+					Every entry, exit, and payment is saved in a local SQLite database right away. If a site
+					loses internet, the barrier still opens normally and data syncs once the connection
+					returns.
 				</p>
 			</div>
 		</div>
@@ -153,8 +153,8 @@
 				catch misread characters before saving a ticket.
 			</li>
 			<li>
-				<strong>Drop-in upgrade:</strong> Kept the exact same API format as the older GPU service so
-				existing sites could switch to CPU without rewriting other systems.
+				<strong>Drop-in upgrade:</strong> Kept the same connection format (API) as the older GPU
+				service so existing sites could switch to CPU without rewriting other systems.
 			</li>
 		</ul>
 	</section>
@@ -240,9 +240,7 @@
 
 	.spec-label {
 		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		font-size: 0.76rem;
 		color: var(--text-muted);
 	}
 
