@@ -63,9 +63,9 @@
 		<a class="brand" href="/">apr.my.id</a>
 		<div class="nav-right">
 			<ul class="nav-links">
-				<li><a href="#work">Work</a></li>
-				<li><a href="#projects">Projects</a></li>
-				<li><a href="#contact">Contact</a></li>
+				<li><a href="/#work">Work</a></li>
+				<li><a href="/#projects">Projects</a></li>
+				<li><a href="/#contact">Contact</a></li>
 			</ul>
 			<button
 				type="button"

@@ -95,6 +95,15 @@
 							<li>{tech}</li>
 						{/each}
 					</ul>
+					{#if work.title === 'Edge ALPR and computer vision'}
+						<a class="case-study-link" href="/work/edge-alpr">
+							Read case study
+							<svg class="icon-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M5 12h14" />
+								<path d="m12 5 7 7-7 7" />
+							</svg>
+						</a>
+					{/if}
 				</div>
 			</article>
 		{/each}
@@ -427,6 +436,21 @@
 		font-size: 0.93rem;
 		color: var(--text-muted);
 		line-height: 1.6;
+	}
+
+	.case-study-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-top: 0.9rem;
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: var(--accent);
+		text-decoration: none;
+	}
+
+	.case-study-link:hover {
+		text-decoration: underline;
 	}
 
 	.project-grid {
