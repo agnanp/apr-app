@@ -72,7 +72,6 @@
 				class="theme-toggle"
 				onclick={toggleTheme}
 				aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-				aria-pressed={theme === 'light'}
 			>
 				{#if theme === 'dark'}
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -292,9 +291,17 @@
 			padding: 0 1rem 4rem;
 		}
 	}
-	@media (max-width: 540px) {
-		.nav-links {
-			gap: 0.9rem;
+	@media (pointer: coarse) {
+		.theme-toggle {
+			width: 2.75rem;
+			height: 2.75rem;
+		}
+
+		.nav-links a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+			padding: 0 0.25rem;
 		}
 	}
 </style>

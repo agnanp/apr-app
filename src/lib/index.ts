@@ -55,7 +55,7 @@ export const projects: Project[] = [
 		description:
 			'Pure Rust ByteTrack multi-object tracker with zero runtime dependencies and PyO3 Python bindings. 120x to 160x faster than Python ByteTrack.',
 		url: 'https://github.com/agnanp/bytetrack-rs',
-		highlight: '120–160× faster'
+		highlight: '120–160× vs Python'
 	},
 	{
 		name: 'praydo',

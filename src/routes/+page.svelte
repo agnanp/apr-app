@@ -20,6 +20,21 @@
 		return projects.filter((project) => project.language === lang).length;
 	}
 
+	const EMAIL = 'agnan.primahardika@gmail.com';
+	let copied = $state(false);
+	let copyTimer: ReturnType<typeof setTimeout> | undefined;
+
+	async function copyEmail() {
+		try {
+			await navigator.clipboard.writeText(EMAIL);
+			copied = true;
+			clearTimeout(copyTimer);
+			copyTimer = setTimeout(() => (copied = false), 2200);
+		} catch {
+			// Fallback: user can still click mailto link
+		}
+	}
+
 	const year = new Date().getFullYear();
 </script>
 
@@ -39,7 +54,7 @@
 	</div>
 
 	<div class="hero-actions">
-		<a class="btn btn-primary" href="mailto:agnan.primahardika@gmail.com">Get in touch</a>
+		<a class="btn btn-primary" href="#contact">Get in touch</a>
 		<a
 			class="btn btn-secondary"
 			href="https://github.com/agnanp"
@@ -127,12 +142,14 @@
 
 					{#if project.highlight}
 						{#if project.highlight.endsWith('★')}
-							{@const stars = project.highlight.replace('★', '')}
-							<span class="highlight-badge" aria-label={`${stars} GitHub stars`}>
+							<span
+								class="highlight-badge"
+								aria-label={`${project.highlight.replace('★', '')} GitHub stars`}
+							>
 								<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 									<path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" />
 								</svg>
-								<span>{stars}</span>
+								<span>{project.highlight.replace('★', '')}</span>
 							</span>
 						{:else}
 							<span class="highlight-badge">{project.highlight}</span>
@@ -166,9 +183,16 @@
 		</div>
 
 		<div class="contact-links">
-			<a class="btn btn-primary" href="mailto:agnan.primahardika@gmail.com">
-				agnan.primahardika@gmail.com
+			<a class="btn btn-primary" href={`mailto:${EMAIL}`}>
+				{EMAIL}
 			</a>
+			<button
+				type="button"
+				class="btn btn-secondary"
+				onclick={copyEmail}
+			>
+				{copied ? 'Copied' : 'Copy email'}
+			</button>
 			<a
 				class="btn btn-secondary"
 				href="https://github.com/agnanp"
@@ -181,6 +205,7 @@
 					<path d="M7 7h10v10" />
 				</svg>
 			</a>
+			<span class="sr-only" aria-live="polite">{copied ? 'Email copied to clipboard.' : ''}</span>
 		</div>
 	</div>
 
@@ -258,9 +283,11 @@
 		gap: 0.4rem;
 		padding: 0.65rem 1.15rem;
 		border-radius: 9px;
+		font-family: inherit;
 		font-size: 0.92rem;
 		font-weight: 600;
 		text-decoration: none;
+		cursor: pointer;
 		transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
 	}
 
@@ -495,30 +522,6 @@
 		line-height: 1.55;
 	}
 
-	.about-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 2rem;
-	}
-
-	.about-card {
-		padding-top: 1.15rem;
-		border-top: 1px solid var(--border-strong);
-	}
-
-	.about-card h3 {
-		margin: 0;
-		font-size: 1rem;
-		font-weight: 600;
-	}
-
-	.about-card p {
-		margin: 0.55rem 0 1rem;
-		font-size: 0.9rem;
-		color: var(--text-muted);
-		line-height: 1.55;
-	}
-
 	.stack-list {
 		display: flex;
 		flex-wrap: wrap;
@@ -582,10 +585,12 @@
 			grid-template-columns: 1fr;
 			gap: 0.35rem;
 		}
+	}
 
-		.about-grid {
-			grid-template-columns: 1fr;
-			gap: 1.5rem;
+	@media (pointer: coarse) {
+		.filter-pill {
+			min-height: 2.75rem;
+			padding: 0.5rem 0.95rem;
 		}
 	}
 

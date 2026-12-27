@@ -39,7 +39,7 @@ Unlike generic web-only portfolios, `apr.my.id` highlights end-to-end systems en
 ## Evidence on Hand
 
 - **Selected production work (anonymized):** Edge ALPR and computer vision; Unattended kiosk and hardware systems; Embedded and IoT field systems (in `src/lib/index.ts`).
-- **Open-source GitHub projects (`github.com/agnanp`):** `praydo` (4★), `weftdesk`, `tauri-ai-tools`, `linux-mouse-debounce`, `evomem-antigravity` (in `src/lib/index.ts`).
+- **Open-source GitHub projects (`github.com/agnanp`):** `bytetrack-rs`, `praydo` (4★), `weftdesk`, `tauri-ai-tools`, `linux-mouse-debounce`, `evomem-antigravity` (in `src/lib/index.ts`).
 - **Absences not to fabricate:** No testimonials, client logos, private benchmarks, or unverifiable metrics.
 
 ## Product Principles
