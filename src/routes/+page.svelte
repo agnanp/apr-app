@@ -21,18 +21,18 @@
 	}
 
 	const EMAIL = 'agnan.primahardika@gmail.com';
-	let copied = $state(false);
+	let copyStatus = $state<'idle' | 'copied' | 'failed'>('idle');
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 	async function copyEmail() {
+		clearTimeout(copyTimer);
 		try {
 			await navigator.clipboard.writeText(EMAIL);
-			copied = true;
-			clearTimeout(copyTimer);
-			copyTimer = setTimeout(() => (copied = false), 2200);
+			copyStatus = 'copied';
 		} catch {
-			// Fallback: user can still click mailto link
+			copyStatus = 'failed';
 		}
+		copyTimer = setTimeout(() => (copyStatus = 'idle'), 2400);
 	}
 
 	const year = new Date().getFullYear();
@@ -191,7 +191,7 @@
 				class="btn btn-secondary"
 				onclick={copyEmail}
 			>
-				{copied ? 'Copied' : 'Copy email'}
+				{copyStatus === 'copied' ? 'Copied' : copyStatus === 'failed' ? 'Copy failed' : 'Copy email'}
 			</button>
 			<a
 				class="btn btn-secondary"
@@ -205,7 +205,13 @@
 					<path d="M7 7h10v10" />
 				</svg>
 			</a>
-			<span class="sr-only" aria-live="polite">{copied ? 'Email copied to clipboard.' : ''}</span>
+			<span class="sr-only" aria-live="polite">
+				{copyStatus === 'copied'
+					? 'Email copied to clipboard.'
+					: copyStatus === 'failed'
+						? 'Could not copy email. Use the email link instead.'
+						: ''}
+			</span>
 		</div>
 	</div>
 
@@ -249,7 +255,7 @@
 	}
 
 	.pill-count {
-		opacity: 0.7;
+		color: inherit;
 	}
 
 	h1 {
@@ -437,7 +443,8 @@
 		transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 	}
 
-	.project-card:hover {
+	.project-card:hover,
+	.project-card:focus-within {
 		border-color: var(--border-strong);
 		transform: translateY(-2px);
 		box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.25);

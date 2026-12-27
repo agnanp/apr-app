@@ -14,7 +14,7 @@ export interface Project {
 export const LANGUAGE_COLORS: Record<ProjectLanguage, string> = {
 	TypeScript: '#3178c6',
 	Rust: '#e46c44',
-	Python: '#3b82f6'
+	Python: '#ca8a04'
 };
 
 export interface WorkSystem {
@@ -53,7 +53,7 @@ export const projects: Project[] = [
 		name: 'bytetrack-rs',
 		language: 'Rust',
 		description:
-			'Pure Rust ByteTrack multi-object tracker with zero runtime dependencies and PyO3 Python bindings. 120x to 160x faster than Python ByteTrack.',
+			'Pure Rust ByteTrack multi-object tracker with zero runtime dependencies and PyO3 Python bindings.',
 		url: 'https://github.com/agnanp/bytetrack-rs',
 		highlight: '120–160× vs Python'
 	},
@@ -62,8 +62,7 @@ export const projects: Project[] = [
 		language: 'TypeScript',
 		description:
 			'Cross-platform desktop app for Muslim prayer times. Simple, modern, and built to help you pray on time.',
-		url: 'https://github.com/agnanp/praydo',
-		highlight: '4★'
+		url: 'https://github.com/agnanp/praydo'
 	},
 	{
 		name: 'weftdesk',
