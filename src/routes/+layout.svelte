@@ -60,7 +60,10 @@
 
 <header class="site-header">
 	<nav class="nav-inner" aria-label="Primary">
-		<a class="brand" href="/">apr.my.id</a>
+		<a class="brand" href="/" aria-label="Agnan Primahardika — Home">
+			<span class="brand-mark" aria-hidden="true">AP</span>
+			<span class="brand-name">Agnan</span>
+		</a>
 		<div class="nav-right">
 			<ul class="nav-links">
 				<li><a href="/#work">Work</a></li>
@@ -239,14 +242,42 @@
 	}
 
 	.brand {
-		font-family: var(--font-mono);
-		font-size: 0.95rem;
-		font-weight: 500;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
 		text-decoration: none;
-		letter-spacing: -0.02em;
+		color: var(--text);
 	}
 
-	.brand:hover {
+	.brand-mark {
+		display: inline-grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 7px;
+		background: var(--accent);
+		color: var(--accent-fg);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		transition: transform 140ms ease, filter 140ms ease;
+	}
+
+	.brand-name {
+		font-family: var(--font-display);
+		font-size: 1.35rem;
+		font-weight: 400;
+		letter-spacing: -0.01em;
+		line-height: 1;
+	}
+
+	.brand:hover .brand-mark {
+		filter: brightness(1.08);
+		transform: translateY(-1px);
+	}
+
+	.brand:hover .brand-name {
 		color: var(--accent);
 	}
 
