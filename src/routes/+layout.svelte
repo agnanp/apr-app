@@ -73,16 +73,13 @@
 				onclick={toggleTheme}
 				aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
 			>
-				{#if theme === 'dark'}
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<circle cx="12" cy="12" r="4" />
-						<path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-					</svg>
-				{:else}
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-					</svg>
-				{/if}
+				<svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+				</svg>
+				<svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+				</svg>
 			</button>
 		</div>
 	</nav>
@@ -159,9 +156,39 @@
 			scroll-behavior: auto;
 		}
 		:global(*, *::before, *::after) {
-			transition-duration: 0.01ms !important;
 			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			scroll-behavior: auto !important;
 		}
+	}
+
+	.icon-sun {
+		display: none;
+	}
+	.icon-moon {
+		display: block;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		.icon-sun {
+			display: block;
+		}
+		.icon-moon {
+			display: none;
+		}
+	}
+
+	:global(:root:has(> head > meta[name='color-scheme'][content='dark'])) .icon-sun {
+		display: block;
+	}
+	:global(:root:has(> head > meta[name='color-scheme'][content='dark'])) .icon-moon {
+		display: none;
+	}
+	:global(:root:has(> head > meta[name='color-scheme'][content='light'])) .icon-sun {
+		display: none;
+	}
+	:global(:root:has(> head > meta[name='color-scheme'][content='light'])) .icon-moon {
+		display: block;
 	}
 
 	:global(a) {

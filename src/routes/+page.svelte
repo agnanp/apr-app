@@ -62,6 +62,7 @@
 			rel="noopener noreferrer"
 		>
 			GitHub
+			<span class="sr-only"> (opens in new tab)</span>
 			<svg class="icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 				<path d="M7 17 17 7" />
 				<path d="M7 7h10v10" />
@@ -160,6 +161,7 @@
 				<h3 class="project-title">
 					<a href={project.url} target="_blank" rel="noopener noreferrer">
 						{project.name}
+						<span class="sr-only"> (opens in new tab)</span>
 						<svg class="external-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<path d="M7 17 17 7" />
 							<path d="M7 7h10v10" />
@@ -200,6 +202,7 @@
 				rel="noopener noreferrer"
 			>
 				github.com/agnanp
+				<span class="sr-only"> (opens in new tab)</span>
 				<svg class="icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 					<path d="M7 17 17 7" />
 					<path d="M7 7h10v10" />
