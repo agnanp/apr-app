@@ -97,18 +97,18 @@
 <style>
 	:global(:root) {
 		color-scheme: light dark;
-		--bg: light-dark(#faf9f6, #0c0e11);
-		--bg-elevated: light-dark(#ffffff, #13171d);
-		--bg-subtle: light-dark(#f1efe9, #1a2028);
-		--border: light-dark(#e4e1d8, #252c36);
-		--border-strong: light-dark(#cfc9bc, #343e4c);
-		--text: light-dark(#15181c, #edf0f5);
-		--text-muted: light-dark(#57606f, #98a2b3);
-		--accent: light-dark(#b45309, #f59e0b);
-		--accent-fg: light-dark(#ffffff, #0c0e11);
-		--accent-soft: light-dark(rgba(180, 83, 9, 0.1), rgba(245, 158, 11, 0.14));
-		--accent-secondary: light-dark(#0f766e, #2dd4bf);
-		--accent-secondary-soft: light-dark(rgba(15, 118, 110, 0.1), rgba(45, 212, 191, 0.12));
+		--bg: light-dark(oklch(0.975 0.008 82), oklch(0.155 0.008 55));
+		--bg-elevated: light-dark(oklch(0.992 0.004 82), oklch(0.195 0.009 55));
+		--bg-subtle: light-dark(oklch(0.942 0.011 80), oklch(0.24 0.01 55));
+		--border: light-dark(oklch(0.885 0.013 78), oklch(0.285 0.011 55));
+		--border-strong: light-dark(oklch(0.8 0.015 76), oklch(0.365 0.012 55));
+		--text: light-dark(oklch(0.19 0.012 50), oklch(0.935 0.008 78));
+		--text-muted: light-dark(oklch(0.45 0.014 55), oklch(0.71 0.012 72));
+		--accent: light-dark(oklch(0.5 0.145 34), oklch(0.7 0.135 36));
+		--accent-fg: light-dark(oklch(0.99 0.004 82), oklch(0.15 0.01 45));
+		--accent-soft: light-dark(oklch(0.5 0.145 34 / 0.11), oklch(0.7 0.135 36 / 0.15));
+		--accent-secondary: light-dark(oklch(0.47 0.085 154), oklch(0.7 0.09 154));
+		--accent-secondary-soft: light-dark(oklch(0.47 0.085 154 / 0.14), oklch(0.7 0.09 154 / 0.16));
 		--font-display: 'Instrument Serif', Georgia, serif;
 		--font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 		--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
