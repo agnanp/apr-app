@@ -72,6 +72,7 @@
 		--text: #edf0f5;
 		--text-muted: #98a2b3;
 		--accent: #f59e0b;
+		--accent-fg: #0c0e11;
 		--accent-soft: rgba(245, 158, 11, 0.14);
 		--accent-secondary: #2dd4bf;
 		--accent-secondary-soft: rgba(45, 212, 191, 0.12);
@@ -91,6 +92,7 @@
 		--text: #15181c;
 		--text-muted: #57606f;
 		--accent: #b45309;
+		--accent-fg: #ffffff;
 		--accent-soft: rgba(180, 83, 9, 0.1);
 		--accent-secondary: #0f766e;
 		--accent-secondary-soft: rgba(15, 118, 110, 0.1);
@@ -115,7 +117,28 @@
 		min-height: 100dvh;
 		background-color: var(--bg);
 		color: var(--text);
+		caret-color: var(--accent);
+		font-variant-numeric: tabular-nums;
 		transition: background-color 180ms ease, color 180ms ease;
+	}
+
+	:global(::selection) {
+		background: var(--accent-soft);
+		color: var(--text);
+	}
+
+	:global(a) {
+		text-underline-offset: 0.22em;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) {
+			scroll-behavior: auto;
+		}
+		:global(*, *::before, *::after) {
+			transition-duration: 0.01ms !important;
+			animation-duration: 0.01ms !important;
+		}
 	}
 
 	:global(a) {

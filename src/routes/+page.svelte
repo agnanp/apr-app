@@ -39,15 +39,15 @@
 </script>
 
 <section class="hero" aria-labelledby="hero-heading">
-	<div class="location-badge">
-		<span class="status-dot" aria-hidden="true"></span>
-		<span>Yogyakarta, ID</span>
-	</div>
-
 	<h1 id="hero-heading">Agnan Primahardika</h1>
 	<p class="tagline">
 		Software engineer building desktop apps, Linux tools, and developer tooling.
 	</p>
+
+	<div class="hero-meta">
+		<span class="status-dot" aria-hidden="true"></span>
+		<span>Yogyakarta, ID</span>
+	</div>
 
 	<div class="hero-actions">
 		<a class="btn btn-primary" href="#projects">View Projects</a>
@@ -58,7 +58,10 @@
 			rel="noopener noreferrer"
 		>
 			GitHub
-			<span aria-hidden="true">↗</span>
+			<svg class="icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M7 17 17 7" />
+				<path d="M7 7h10v10" />
+			</svg>
 		</a>
 	</div>
 </section>
@@ -86,7 +89,9 @@
 
 	<div class="project-grid">
 		{#each filteredProjects as project (project.name)}
-			<article class="project-card">
+			<article
+				class={['project-card', { featured: selectedLanguage === 'All' && Boolean(project.highlight) }]}
+			>
 				<div class="card-top">
 					<div class="lang-tag">
 						<span
@@ -98,14 +103,22 @@
 					</div>
 
 					{#if project.highlight}
-						<span class="highlight-badge">{project.highlight}</span>
+						<span class="highlight-badge" aria-label="4 GitHub stars">
+							<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+								<path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" />
+							</svg>
+							<span>{project.highlight.replace('★', '')}</span>
+						</span>
 					{/if}
 				</div>
 
 				<h3 class="project-title">
 					<a href={project.url} target="_blank" rel="noopener noreferrer">
 						{project.name}
-						<span class="external-arrow" aria-hidden="true">↗</span>
+						<svg class="external-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M7 17 17 7" />
+							<path d="M7 7h10v10" />
+						</svg>
 					</a>
 				</h3>
 
@@ -159,7 +172,11 @@
 				target="_blank"
 				rel="noopener noreferrer"
 			>
-				github.com/agnanp ↗
+				github.com/agnanp
+				<svg class="icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M7 17 17 7" />
+					<path d="M7 7h10v10" />
+				</svg>
 			</a>
 		</div>
 	</div>
@@ -176,18 +193,14 @@
 		border-bottom: 1px solid var(--border);
 	}
 
-	.location-badge {
+	.hero-meta {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		padding: 0.3rem 0.75rem;
-		border-radius: 999px;
-		border: 1px solid var(--border);
-		background: var(--bg-elevated);
+		margin-top: 1.25rem;
 		font-family: var(--font-mono);
-		font-size: 0.78rem;
+		font-size: 0.8rem;
 		color: var(--text-muted);
-		margin-bottom: 1.5rem;
 	}
 
 	.status-dot {
@@ -204,6 +217,7 @@
 		font-weight: 700;
 		letter-spacing: -0.035em;
 		line-height: 1.1;
+		text-wrap: balance;
 	}
 
 	.tagline {
@@ -235,12 +249,21 @@
 
 	.btn-primary {
 		background: var(--accent);
-		color: #0c0e11;
+		color: var(--accent-fg);
 		border: 1px solid transparent;
 	}
 
 	.btn-primary:hover {
 		filter: brightness(1.08);
+	}
+
+	.icon-arrow {
+		flex-shrink: 0;
+		transition: transform 140ms ease;
+	}
+
+	.btn:hover .icon-arrow {
+		transform: translate(2px, -2px);
 	}
 
 	.btn-secondary {
@@ -313,23 +336,36 @@
 
 	.project-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1rem;
 	}
 
 	.project-card {
+		position: relative;
 		display: flex;
 		flex-direction: column;
-		padding: 1.25rem;
+		padding: 1.35rem;
 		border-radius: var(--radius);
 		border: 1px solid var(--border);
 		background: var(--bg-elevated);
-		transition: border-color 160ms ease, transform 160ms ease;
+		transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+	}
+
+	.project-card.featured {
+		grid-column: span 2;
 	}
 
 	.project-card:hover {
 		border-color: var(--border-strong);
 		transform: translateY(-2px);
+		box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.25);
+	}
+
+	.project-title a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radius);
 	}
 
 	.card-top {
@@ -356,6 +392,9 @@
 	}
 
 	.highlight-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		font-weight: 500;
@@ -479,6 +518,16 @@
 		font-family: var(--font-mono);
 	}
 
+	@media (max-width: 820px) {
+		.project-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.project-card.featured {
+			grid-column: span 2;
+		}
+	}
+
 	@media (max-width: 640px) {
 		.hero {
 			padding: 3.5rem 0 3rem;
@@ -486,6 +535,14 @@
 
 		.section {
 			padding: 3rem 0;
+		}
+
+		.project-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.project-card.featured {
+			grid-column: span 1;
 		}
 	}
 </style>
