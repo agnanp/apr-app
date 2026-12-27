@@ -48,7 +48,7 @@
 
 	<div class="hero-meta">
 		<span class="status-dot" aria-hidden="true"></span>
-		<span>Yogyakarta, ID</span>
+		<span>Yogyakarta, Indonesia</span>
 	</div>
 
 	<div class="hero-actions">
@@ -190,7 +190,7 @@
 		<div>
 			<h2 id="contact-heading">Get in touch</h2>
 			<p class="section-subtitle">
-				Open to engineering work, tooling collaborations, or a quick hello.
+				Open to engineering roles, tooling projects, or a quick hello.
 			</p>
 		</div>
 

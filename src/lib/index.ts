@@ -36,14 +36,14 @@ export const workSystems: WorkSystem[] = [
 		title: 'Unattended kiosk and hardware systems',
 		domain: 'Production · Desktop and hardware',
 		summary:
-			'Entry and exit gate apps for unattended and staffed lanes. Connects serial printers, QRIS and prepaid readers, and local-first SQLite sync.',
+			'Entry and exit gate apps for unattended and staffed lanes. Connect serial printers, QRIS and prepaid readers, and local-first SQLite sync.',
 		stack: ['Rust', 'Tauri', 'Svelte', 'SQLite', 'ESC/POS']
 	},
 	{
 		title: 'Embedded and IoT field systems',
 		domain: 'Production · Embedded Linux',
 		summary:
-			'Unattended sensor devices for field sites. Handles hardware I/O, automated health checks, and recovery on constrained Linux boards.',
+			'Unattended sensor devices for field sites. Run sensor input, automated health checks, and recovery on low-power Linux boards.',
 		stack: ['Raspberry Pi', 'Python', 'Linux', 'GPIO']
 	}
 ];
