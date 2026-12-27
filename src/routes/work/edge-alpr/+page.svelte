@@ -128,6 +128,15 @@
 			</div>
 
 			<div class="decision-row">
+				<h3>Two ways to deploy: shared local service or built into the app</h3>
+				<p>
+					Larger sites run the plate reader as a lightweight Rust service (Axum) on the local
+					network, serving multiple lanes from one PC. Smaller sites run the exact same OpenVINO
+					engine directly inside the gate app with no extra server needed.
+				</p>
+			</div>
+
+			<div class="decision-row">
 				<h3>Save locally first, sync when online</h3>
 				<p>
 					Every entry, exit, and payment is saved in a local SQLite database right away. If a site
