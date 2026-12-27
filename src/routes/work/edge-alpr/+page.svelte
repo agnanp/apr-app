@@ -121,8 +121,9 @@
 			<div class="decision-row">
 				<h3>Rust and Tauri instead of heavier desktop frameworks</h3>
 				<p>
-					Gate PCs run day and night on modest hardware. Rust keeps memory use low and runs heavy AI
-					math on a separate background process, so the touchscreen stays responsive under load.
+					Gate PCs run day and night on modest Linux hardware. Rust keeps memory use low and runs
+					heavy AI math on a separate background process, so the gate app and display stay
+					responsive under load.
 				</p>
 			</div>
 
