@@ -4,21 +4,52 @@
 
 	let { children }: LayoutProps = $props();
 
-	let theme = $state<'dark' | 'light'>(
-		typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light'
-			? 'light'
-			: 'dark'
-	);
+	function getSystemScheme(): 'dark' | 'light' {
+		if (typeof window === 'undefined') return 'dark';
+		return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+	}
+
+	function getRenderedScheme(): 'dark' | 'light' {
+		if (typeof document === 'undefined') return 'dark';
+		const content = document.querySelector('meta[name="color-scheme"]')?.getAttribute('content');
+		if (content === 'light' || content === 'dark') return content;
+		return getSystemScheme();
+	}
+
+	let theme = $state<'dark' | 'light'>(getRenderedScheme());
+
+	function applyMeta(value: 'light dark' | 'light' | 'dark') {
+		const meta = document.querySelector('meta[name="color-scheme"]');
+		if (meta) meta.setAttribute('content', value);
+		theme = value === 'light dark' ? getSystemScheme() : value;
+	}
 
 	function toggleTheme() {
-		theme = theme === 'dark' ? 'light' : 'dark';
-		document.documentElement.dataset.theme = theme;
-		try {
-			localStorage.setItem('theme', theme);
-		} catch {
-			// Ignore storage errors in restricted browsing modes
+		const target = getRenderedScheme() === 'dark' ? 'light' : 'dark';
+		const system = getSystemScheme();
+		if (target === system) {
+			try {
+				localStorage.removeItem('color-scheme');
+			} catch {}
+			applyMeta('light dark');
+		} else {
+			try {
+				localStorage.setItem('color-scheme', target);
+			} catch {}
+			applyMeta(target);
 		}
 	}
+
+	$effect(() => {
+		const onStorage = (event: StorageEvent) => {
+			if (event.key !== 'color-scheme') return;
+			const next =
+				event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : 'light dark';
+			applyMeta(next);
+		};
+		window.addEventListener('storage', onStorage);
+		return () => window.removeEventListener('storage', onStorage);
+	});
 </script>
 
 <svelte:head>
@@ -65,39 +96,31 @@
 
 <style>
 	:global(:root) {
-		--bg: #0c0e11;
-		--bg-elevated: #13171d;
-		--bg-subtle: #1a2028;
-		--border: #252c36;
-		--border-strong: #343e4c;
-		--text: #edf0f5;
-		--text-muted: #98a2b3;
-		--accent: #f59e0b;
-		--accent-fg: #0c0e11;
-		--accent-soft: rgba(245, 158, 11, 0.14);
-		--accent-secondary: #2dd4bf;
-		--accent-secondary-soft: rgba(45, 212, 191, 0.12);
+		color-scheme: light dark;
+		--bg: light-dark(#faf9f6, #0c0e11);
+		--bg-elevated: light-dark(#ffffff, #13171d);
+		--bg-subtle: light-dark(#f1efe9, #1a2028);
+		--border: light-dark(#e4e1d8, #252c36);
+		--border-strong: light-dark(#cfc9bc, #343e4c);
+		--text: light-dark(#15181c, #edf0f5);
+		--text-muted: light-dark(#57606f, #98a2b3);
+		--accent: light-dark(#b45309, #f59e0b);
+		--accent-fg: light-dark(#ffffff, #0c0e11);
+		--accent-soft: light-dark(rgba(180, 83, 9, 0.1), rgba(245, 158, 11, 0.14));
+		--accent-secondary: light-dark(#0f766e, #2dd4bf);
+		--accent-secondary-soft: light-dark(rgba(15, 118, 110, 0.1), rgba(45, 212, 191, 0.12));
 		--font-display: 'Instrument Serif', Georgia, serif;
 		--font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 		--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 		--max-width: 58rem;
 		--radius: 12px;
+	}
+
+	:global(:root:has(> head > meta[name='color-scheme'][content='dark'])) {
 		color-scheme: dark;
 	}
 
-	:global(:root[data-theme='light']) {
-		--bg: #faf9f6;
-		--bg-elevated: #ffffff;
-		--bg-subtle: #f1efe9;
-		--border: #e4e1d8;
-		--border-strong: #cfc9bc;
-		--text: #15181c;
-		--text-muted: #57606f;
-		--accent: #b45309;
-		--accent-fg: #ffffff;
-		--accent-soft: rgba(180, 83, 9, 0.1);
-		--accent-secondary: #0f766e;
-		--accent-secondary-soft: rgba(15, 118, 110, 0.1);
+	:global(:root:has(> head > meta[name='color-scheme'][content='light'])) {
 		color-scheme: light;
 	}
 
