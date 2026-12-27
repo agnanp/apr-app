@@ -55,7 +55,7 @@ export const projects: Project[] = [
 		description:
 			'Pure Rust ByteTrack multi-object tracker with zero runtime dependencies and PyO3 Python bindings.',
 		url: 'https://github.com/agnanp/bytetrack-rs',
-		highlight: '120–160× vs Python'
+		highlight: '120 to 160× vs Python'
 	},
 	{
 		name: 'praydo',
@@ -81,7 +81,7 @@ export const projects: Project[] = [
 		name: 'linux-mouse-debounce',
 		language: 'Python',
 		description:
-			'Lightweight Linux evdev and uinput mouse debouncer. Stops double-clicking and dropped drags on Wayland and X11.',
+			'Lightweight Linux input-layer mouse debouncer. Stops double-clicking and dropped drags on Wayland and X11.',
 		url: 'https://github.com/agnanp/linux-mouse-debounce'
 	},
 	{
