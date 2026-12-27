@@ -65,8 +65,7 @@
 			<ul class="nav-links">
 				<li><a href="#work">Work</a></li>
 				<li><a href="#projects">Projects</a></li>
-				<li class="nav-hide-sm"><a href="#about">About</a></li>
-				<li class="nav-hide-sm"><a href="#contact">Contact</a></li>
+				<li><a href="#contact">Contact</a></li>
 			</ul>
 			<button
 				type="button"
@@ -183,7 +182,7 @@
 		z-index: 100;
 		padding: 0.5rem 0.9rem;
 		background: var(--accent);
-		color: #0c0e11;
+		color: var(--accent-fg);
 		font-weight: 600;
 		text-decoration: none;
 		border-radius: 6px;
@@ -294,8 +293,8 @@
 		}
 	}
 	@media (max-width: 540px) {
-		.nav-hide-sm {
-			display: none;
+		.nav-links {
+			gap: 0.9rem;
 		}
 	}
 </style>

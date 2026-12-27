@@ -15,26 +15,10 @@
 			: projects.filter((project) => project.language === selectedLanguage)
 	);
 
-	const focusAreas = [
-		{
-			title: 'Edge AI and computer vision',
-			summary:
-				'Real-time inference pipelines, object tracking, and model tuning for CPU and GPU edge devices.',
-			stack: ['Rust', 'Python', 'YOLOv9', 'ONNX', 'OpenVINO']
-		},
-		{
-			title: 'Hardware and desktop systems',
-			summary:
-				'Reliable kiosks, cross-platform desktop apps, Linux input tools, and embedded field devices.',
-			stack: ['Rust', 'Tauri v2', 'Svelte 5', 'Linux']
-		},
-		{
-			title: 'Developer tooling and web',
-			summary:
-				'MCP servers, static analyzers, CLIs, and minimal web apps built for fast feedback.',
-			stack: ['TypeScript', 'SvelteKit', 'Cloudflare Workers', 'MCP']
-		}
-	];
+	function countFor(lang: LanguageFilter): number {
+		if (lang === 'All') return projects.length;
+		return projects.filter((project) => project.language === lang).length;
+	}
 
 	const year = new Date().getFullYear();
 </script>
@@ -47,7 +31,10 @@
 	</p>
 
 	<div class="hero-meta">
-		<span class="status-dot" aria-hidden="true"></span>
+		<svg class="icon-pin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+			<circle cx="12" cy="10" r="3" />
+		</svg>
 		<span>Yogyakarta, Indonesia</span>
 	</div>
 
@@ -113,11 +100,17 @@
 					aria-pressed={selectedLanguage === lang}
 					onclick={() => (selectedLanguage = lang)}
 				>
-					{lang}
+					{lang} <span class="pill-count">({countFor(lang)})</span>
 				</button>
 			{/each}
 		</div>
 	</div>
+
+	<p class="sr-only" aria-live="polite" aria-atomic="true">
+		Showing {filteredProjects.length}
+		{filteredProjects.length === 1 ? 'project' : 'projects'}
+		{selectedLanguage === 'All' ? '' : `in ${selectedLanguage}`}.
+	</p>
 
 	<div class="project-grid">
 		{#each filteredProjects as project (project.name)}
@@ -133,12 +126,17 @@
 					</div>
 
 					{#if project.highlight}
-						<span class="highlight-badge" aria-label="4 GitHub stars">
-							<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-								<path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" />
-							</svg>
-							<span>{project.highlight.replace('★', '')}</span>
-						</span>
+						{#if project.highlight.endsWith('★')}
+							{@const stars = project.highlight.replace('★', '')}
+							<span class="highlight-badge" aria-label={`${stars} GitHub stars`}>
+								<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+									<path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" />
+								</svg>
+								<span>{stars}</span>
+							</span>
+						{:else}
+							<span class="highlight-badge">{project.highlight}</span>
+						{/if}
 					{/if}
 				</div>
 
@@ -154,31 +152,6 @@
 
 				<p class="project-desc">{project.description}</p>
 			</article>
-		{/each}
-	</div>
-</section>
-
-<section id="about" class="section" aria-labelledby="about-heading">
-	<div class="section-header">
-		<div>
-			<h2 id="about-heading">About and stack</h2>
-			<p class="section-subtitle">
-				Small, reliable software that respects the user's machine.
-			</p>
-		</div>
-	</div>
-
-	<div class="about-grid">
-		{#each focusAreas as area (area.title)}
-			<div class="about-card">
-				<h3>{area.title}</h3>
-				<p>{area.summary}</p>
-				<ul class="stack-list">
-					{#each area.stack as item (item)}
-						<li>{item}</li>
-					{/each}
-				</ul>
-			</div>
 		{/each}
 	</div>
 </section>
@@ -233,12 +206,25 @@
 		color: var(--text-muted);
 	}
 
-	.status-dot {
-		width: 0.45rem;
-		height: 0.45rem;
-		border-radius: 50%;
-		background: var(--accent-secondary);
-		box-shadow: 0 0 0 3px var(--accent-secondary-soft);
+	.icon-pin {
+		flex-shrink: 0;
+		color: var(--accent-secondary);
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.pill-count {
+		opacity: 0.7;
 	}
 
 	h1 {
@@ -376,7 +362,7 @@
 
 	.work-row {
 		display: grid;
-		grid-template-columns: 14rem minmax(0, 1fr);
+		grid-template-columns: 16.5rem minmax(0, 1fr);
 		gap: 0.75rem 2rem;
 		padding: 1.65rem 0;
 		border-bottom: 1px solid var(--border);
