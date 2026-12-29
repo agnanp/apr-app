@@ -61,7 +61,17 @@
 <header class="site-header">
 	<nav class="nav-inner" aria-label="Primary">
 		<a class="brand" href="/" aria-label="Agnan Primahardika — Home">
-			<span class="brand-mark" aria-hidden="true">AP</span>
+			<svg class="brand-logo" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+				<rect width="32" height="32" rx="8" class="logo-bg" />
+				<g class="logo-frame" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M6.5 10.5V6.5H10.5" />
+					<path d="M21.5 6.5H25.5V10.5" />
+					<path d="M6.5 21.5V25.5H10.5" />
+					<path d="M21.5 25.5H25.5V21.5" />
+				</g>
+				<path class="logo-glyph" d="M10.75 22.25L16 9.75L21.25 22.25" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+				<circle class="logo-dot" cx="16" cy="18.25" r="1.75" />
+			</svg>
 			<span class="brand-name">Agnan</span>
 		</a>
 		<div class="nav-right">
@@ -249,19 +259,27 @@
 		color: var(--text);
 	}
 
-	.brand-mark {
-		display: inline-grid;
-		place-items: center;
-		width: 1.75rem;
-		height: 1.75rem;
-		border-radius: 7px;
-		background: var(--accent);
-		color: var(--accent-fg);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: -0.02em;
+	.brand-logo {
+		display: block;
+		flex-shrink: 0;
 		transition: transform 140ms ease, filter 140ms ease;
+	}
+
+	.logo-bg {
+		fill: var(--accent);
+	}
+
+	.logo-frame {
+		stroke: var(--accent-fg);
+		opacity: 0.52;
+	}
+
+	.logo-glyph {
+		stroke: var(--accent-fg);
+	}
+
+	.logo-dot {
+		fill: var(--accent-fg);
 	}
 
 	.brand-name {
@@ -272,7 +290,7 @@
 		line-height: 1;
 	}
 
-	.brand:hover .brand-mark {
+	.brand:hover .brand-logo {
 		filter: brightness(1.08);
 		transform: translateY(-1px);
 	}
