@@ -282,10 +282,6 @@
 		<h2 id="problems">Real-world problems solved</h2>
 		<ul class="problem-list">
 			<li>
-				<strong>Nighttime glare and rain:</strong> Tuned plate detection so headlights and wet
-				roads do not cause wrong reads.
-			</li>
-			<li>
 				<strong>Cars waiting in line:</strong> Added checks across several camera frames so idling
 				vehicles do not trigger the gate twice.
 			</li>
