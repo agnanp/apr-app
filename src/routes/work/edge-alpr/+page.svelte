@@ -1,3 +1,106 @@
+<script lang="ts">
+	interface GateStep {
+		id: number;
+		label: string;
+		title: string;
+		short: string;
+		elapsed: string;
+		status: string;
+		detail: string;
+	}
+
+	const STEPS: GateStep[] = [
+		{
+			id: 0,
+			label: 'Step 1 · Input',
+			title: 'Gate camera',
+			short: 'Captures car at lane',
+			elapsed: '0 ms',
+			status: 'Vehicle detected at lane',
+			detail: 'Entry camera captures a clear frame as the car pulls up to the gate.'
+		},
+		{
+			id: 1,
+			label: 'Step 2 · Edge AI',
+			title: 'Plate reader',
+			short: 'OpenVINO on CPU',
+			elapsed: '24 ms',
+			status: 'Read plate AB 1234 XY',
+			detail: 'OpenVINO reads the license plate locally on the Intel Core i5 CPU — no GPU or cloud.'
+		},
+		{
+			id: 2,
+			label: 'Step 3 · Check',
+			title: 'Validation',
+			short: 'Plate rules and SQLite',
+			elapsed: '28 ms',
+			status: 'Valid format · Saved offline',
+			detail: 'Checks Indonesian plate rules and saves the entry immediately to local SQLite.'
+		},
+		{
+			id: 3,
+			label: 'Step 4 · Hardware',
+			title: 'Gate and printer',
+			short: 'Opens arm and prints',
+			elapsed: '140 ms',
+			status: 'Barrier opening · Ticket printed',
+			detail: 'Sends the open signal to the gate relay and prints the entry ticket over serial.'
+		},
+		{
+			id: 4,
+			label: 'Step 5 · Screen',
+			title: 'Kiosk display',
+			short: 'Live status for staff',
+			elapsed: '155 ms',
+			status: 'Gate open · Ready for next car',
+			detail: 'Updates the gate PC display with the plate, timestamp, and entry status.'
+		}
+	];
+
+	let activeStep = $state(1);
+	let isRunning = $state(false);
+	let hasCompleted = $state(false);
+	let timers: ReturnType<typeof setTimeout>[] = [];
+
+	const current = $derived(STEPS[activeStep]);
+	const gateOpen = $derived(activeStep >= 3);
+
+	function clearTimers() {
+		for (const t of timers) clearTimeout(t);
+		timers = [];
+	}
+
+	function runSimulation() {
+		clearTimers();
+		isRunning = true;
+		hasCompleted = false;
+		activeStep = 0;
+
+		const stepDelays = [900, 1850, 2750, 3650];
+		stepDelays.forEach((delay, idx) => {
+			timers.push(
+				setTimeout(() => {
+					activeStep = idx + 1;
+					if (idx === stepDelays.length - 1) {
+						isRunning = false;
+						hasCompleted = true;
+					}
+				}, delay)
+			);
+		});
+	}
+
+	function selectStep(index: number) {
+		clearTimers();
+		isRunning = false;
+		activeStep = index;
+	}
+
+	$effect(() => {
+		return () => clearTimers();
+	});
+</script>
+
 <svelte:head>
 	<title>Edge ALPR and parking kiosk — Agnan Primahardika</title>
 	<meta
@@ -47,57 +150,85 @@
 		</div>
 	</section>
 
-	<section class="cs-section" aria-labelledby="how-it-works">
-		<h2 id="how-it-works">How the gate works, start to finish</h2>
-		<p class="section-intro">
-			Everything happens locally on the gate PC in five steps. There is no waiting for a remote
-			cloud server.
-		</p>
+	<section id="gate-sim" class="cs-section" aria-labelledby="how-it-works">
+		<div class="sim-header">
+			<div>
+				<h2 id="how-it-works">How the gate works, start to finish</h2>
+				<p class="section-intro">
+					Everything happens locally on the gate PC in five steps. There is no waiting for a remote
+					cloud server.
+				</p>
+			</div>
 
-		<div class="pipeline-wrap" role="img" aria-label="Five-step gate flow: Camera captures car, AI reads plate locally, System checks plate and local database, Gate opens and prints ticket, Kiosk screen shows live status">
-			<svg class="pipeline-svg" viewBox="0 0 880 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-				<!-- Step 1 -->
-				<rect x="4" y="16" width="150" height="88" rx="10" class="node-box" />
-				<text x="18" y="42" class="node-step">Step 1 · Input</text>
-				<text x="18" y="65" class="node-title">Gate camera</text>
-				<text x="18" y="85" class="node-desc">Captures car at lane</text>
+			<button
+				id="sim-trigger"
+				type="button"
+				class="sim-btn"
+				onclick={runSimulation}
+			>
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					{#if isRunning}
+						<rect x="6" y="5" width="4" height="14" rx="1" />
+						<rect x="14" y="5" width="4" height="14" rx="1" />
+					{:else}
+						<path d="M8 5.14v14l11-7-11-7Z" />
+					{/if}
+				</svg>
+				<span>{isRunning ? 'Running…' : hasCompleted ? 'Replay simulation' : 'Simulate car arrival'}</span>
+			</button>
+		</div>
 
-				<path d="M158 60 H180" class="flow-line" />
-				<path d="M175 55 L181 60 L175 65" class="flow-line" />
+		<div class="pipeline-stage" role="region" aria-label="Interactive five-step gate flow">
+			<ol class="step-track">
+				{#each STEPS as step, i (step.id)}
+					<li class="step-item">
+						<button
+							type="button"
+							class={['step-card', { active: i === activeStep, passed: i < activeStep }]}
+							aria-current={i === activeStep ? 'step' : undefined}
+							onclick={() => selectStep(i)}
+						>
+							<span class="step-kicker">{step.label}</span>
+							<span class="step-title">{step.title}</span>
+							<span class="step-short">{step.short}</span>
+						</button>
 
-				<!-- Step 2 -->
-				<rect x="184" y="16" width="150" height="88" rx="10" class="node-box node-accent" />
-				<text x="198" y="42" class="node-step node-step-accent">Step 2 · Edge AI</text>
-				<text x="198" y="65" class="node-title">Plate reader</text>
-				<text x="198" y="85" class="node-desc">OpenVINO on CPU</text>
+						{#if i < STEPS.length - 1}
+							<div
+								class={['step-connector', { lit: i <= activeStep, pulsing: isRunning && i === activeStep }]}
+								aria-hidden="true"
+							>
+								<span class="connector-line"></span>
+								<span class="connector-pulse"></span>
+							</div>
+						{/if}
+					</li>
+				{/each}
+			</ol>
 
-				<path d="M338 60 H360" class="flow-line" />
-				<path d="M355 55 L361 60 L355 65" class="flow-line" />
+			<div class="telemetry-bar" aria-live="polite" aria-atomic="true">
+				<div class="telemetry-main">
+					<div class="telemetry-tags">
+						<span class="plate-chip">AB 1234 XY</span>
+						<span class="time-chip">{current.elapsed} local</span>
+					</div>
+					<p class="telemetry-status">
+						<strong>{current.status}</strong> — {current.detail}
+					</p>
+				</div>
 
-				<!-- Step 3 -->
-				<rect x="364" y="16" width="150" height="88" rx="10" class="node-box" />
-				<text x="378" y="42" class="node-step">Step 3 · Check</text>
-				<text x="378" y="65" class="node-title">Validation</text>
-				<text x="378" y="85" class="node-desc">Plate rules and SQLite</text>
-
-				<path d="M518 60 H540" class="flow-line" />
-				<path d="M535 55 L541 60 L535 65" class="flow-line" />
-
-				<!-- Step 4 -->
-				<rect x="544" y="16" width="150" height="88" rx="10" class="node-box" />
-				<text x="558" y="42" class="node-step">Step 4 · Hardware</text>
-				<text x="558" y="65" class="node-title">Gate and printer</text>
-				<text x="558" y="85" class="node-desc">Opens arm and prints</text>
-
-				<path d="M698 60 H720" class="flow-line" />
-				<path d="M715 55 L721 60 L715 65" class="flow-line" />
-
-				<!-- Step 5 -->
-				<rect x="724" y="16" width="152" height="88" rx="10" class="node-box" />
-				<text x="738" y="42" class="node-step">Step 5 · Screen</text>
-				<text x="738" y="65" class="node-title">Kiosk display</text>
-				<text x="738" y="85" class="node-desc">Live status for staff</text>
-			</svg>
+				<div class={['barrier-widget', { open: gateOpen }]} aria-hidden="true">
+					<svg width="56" height="36" viewBox="0 0 56 36" fill="none">
+						<line x1="2" y1="33" x2="54" y2="33" stroke="var(--border-strong)" stroke-width="1.5" stroke-linecap="round" />
+						<rect x="6" y="15" width="10" height="18" rx="2" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.4" />
+						<circle cx="11" cy="21" r="2" class="barrier-led" />
+						<g class="barrier-arm">
+							<line x1="14" y1="20" x2="50" y2="20" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+						</g>
+					</svg>
+					<span class="barrier-label">{gateOpen ? 'Open' : 'Closed'}</span>
+				</div>
+			</div>
 		</div>
 	</section>
 
@@ -281,69 +412,265 @@
 	}
 
 	.section-intro {
-		margin: 0.5rem 0 1.75rem;
-		max-width: 62ch;
+		margin: 0.5rem 0 0;
+		max-width: 60ch;
 		font-size: 0.96rem;
 		color: var(--text-muted);
 	}
 
-	.pipeline-wrap {
-		overflow-x: auto;
-		padding: 0.5rem 0;
+	.sim-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem 1.5rem;
+		margin-bottom: 1.75rem;
 	}
 
-	.pipeline-svg {
-		width: 100%;
-		min-width: 680px;
-		height: auto;
-		display: block;
+	.sim-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.6rem 1.05rem;
+		border-radius: 9px;
+		border: 1px solid transparent;
+		background: var(--accent);
+		color: var(--accent-fg);
+		font-family: inherit;
+		font-size: 0.88rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: filter 140ms ease, background-color 180ms ease;
 	}
 
-	.node-box {
-		fill: var(--bg-elevated);
-		stroke: var(--border-strong);
-		stroke-width: 1.2;
+	.sim-btn:hover {
+		filter: brightness(1.08);
 	}
 
-	.node-accent {
-		stroke: var(--accent);
-		stroke-width: 1.6;
+	.pipeline-stage {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
 	}
 
-	.node-step {
-		fill: var(--text-muted);
+	.step-track {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.step-item {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+	}
+
+	.step-card {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+		padding: 0.95rem 0.9rem;
+		border-radius: 10px;
+		border: 1px solid var(--border);
+		background: var(--bg-elevated);
+		color: var(--text);
+		text-align: left;
+		font-family: inherit;
+		cursor: pointer;
+		transition:
+			border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+			background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+			box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.step-card:hover {
+		border-color: var(--border-strong);
+	}
+
+	.step-card.passed {
+		border-color: var(--border-strong);
+	}
+
+	.step-card.active {
+		border-color: var(--accent);
+		background: color-mix(in srgb, var(--accent-soft) 55%, var(--bg-elevated));
+		box-shadow: 0 6px 20px -12px var(--accent);
+	}
+
+	.step-kicker {
 		font-family: var(--font-mono);
-		font-size: 10px;
+		font-size: 0.68rem;
+		color: var(--text-muted);
+		transition: color 180ms ease;
+	}
+
+	.step-card.active .step-kicker {
+		color: var(--accent);
+	}
+
+	.step-title {
+		font-size: 0.92rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.25;
+	}
+
+	.step-short {
+		font-size: 0.78rem;
+		color: var(--text-muted);
+		line-height: 1.35;
+	}
+
+	.step-connector {
+		position: relative;
+		width: 1.35rem;
+		height: 2px;
+		flex-shrink: 0;
+		overflow: hidden;
+	}
+
+	.connector-line {
+		position: absolute;
+		inset: 0;
+		background: var(--border);
+		transition: background-color 240ms ease;
+	}
+
+	.step-connector.lit .connector-line {
+		background: var(--accent);
+		opacity: 0.55;
+	}
+
+	.connector-pulse {
+		position: absolute;
+		top: 0;
+		left: -50%;
+		width: 55%;
+		height: 100%;
+		background: var(--accent);
+		opacity: 0;
+	}
+
+	.step-connector.pulsing .connector-pulse {
+		opacity: 1;
+		animation: pulse-flow 750ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+	}
+
+	@keyframes pulse-flow {
+		from {
+			transform: translateX(0);
+			opacity: 0.2;
+		}
+		50% {
+			opacity: 1;
+		}
+		to {
+			transform: translateX(280%);
+			opacity: 0;
+		}
+	}
+
+	.telemetry-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.25rem;
+		padding: 1rem 1.2rem;
+		border-radius: 10px;
+		border: 1px solid var(--border);
+		background: var(--bg-elevated);
+	}
+
+	.telemetry-main {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		min-width: 0;
+	}
+
+	.telemetry-tags {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.plate-chip {
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		font-weight: 600;
 		letter-spacing: 0.04em;
+		padding: 0.18rem 0.55rem;
+		border-radius: 5px;
+		border: 1px solid var(--border-strong);
+		background: var(--bg-subtle);
+		color: var(--text);
 	}
 
-	.node-step-accent {
-		fill: var(--accent);
+	.time-chip {
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		color: var(--accent);
 	}
 
-	.node-title {
-		fill: var(--text);
-		font-family: var(--font-sans);
-		font-size: 14px;
+	.telemetry-status {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--text-muted);
+		line-height: 1.5;
+	}
+
+	.telemetry-status strong {
+		color: var(--text);
 		font-weight: 600;
 	}
 
-	.node-desc {
-		fill: var(--text-muted);
-		font-family: var(--font-sans);
-		font-size: 11.5px;
+	.barrier-widget {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.15rem;
+		flex-shrink: 0;
 	}
 
-	.flow-line {
-		stroke: var(--border-strong);
-		stroke-width: 1.5;
-		stroke-linecap: round;
-		stroke-linejoin: round;
+	.barrier-led {
+		fill: var(--text-muted);
+		transition: fill 220ms ease;
+	}
+
+	.barrier-widget.open .barrier-led {
+		fill: var(--accent-secondary);
+	}
+
+	.barrier-arm {
+		transform-origin: 14px 20px;
+		transform: rotate(0deg);
+		transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.barrier-widget.open .barrier-arm {
+		transform: rotate(-68deg);
+	}
+
+	.barrier-label {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		color: var(--text-muted);
+	}
+
+	.barrier-widget.open .barrier-label {
+		color: var(--accent-secondary);
 	}
 
 	.decision-list {
 		display: flex;
 		flex-direction: column;
+		margin-top: 1.5rem;
 		border-top: 1px solid var(--border);
 	}
 
@@ -396,6 +723,42 @@
 		gap: 1rem;
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		.connector-pulse {
+			display: none;
+		}
+		.barrier-arm {
+			transition: none;
+		}
+	}
+
+	@media (max-width: 820px) {
+		.step-track {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+
+		.step-item {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.step-connector {
+			width: 2px;
+			height: 0.85rem;
+			margin-left: 1.25rem;
+		}
+
+		.connector-pulse {
+			display: none;
+		}
+
+		.telemetry-bar {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+
 	@media (max-width: 760px) {
 		.spec-strip {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -418,6 +781,13 @@
 		.decision-row {
 			grid-template-columns: 1fr;
 			gap: 0.4rem;
+		}
+	}
+
+	@media (pointer: coarse) {
+		.sim-btn,
+		.step-card {
+			min-height: 2.75rem;
 		}
 	}
 </style>
