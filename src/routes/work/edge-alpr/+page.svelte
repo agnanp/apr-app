@@ -17,16 +17,16 @@
 			short: 'Captures car at lane',
 			elapsed: '0 ms',
 			status: 'Vehicle detected at the lane',
-			detail: 'The entry camera captures a clear frame as the car pulls up to the gate.'
+			detail: 'The entry camera takes a clear photo as the car pulls up to the gate.'
 		},
 		{
 			id: 1,
-			label: 'Step 2 · Edge AI',
+			label: 'Step 2 · AI reader',
 			title: 'Plate reader',
-			short: 'OpenVINO on CPU',
+			short: 'Reads plate on the PC',
 			elapsed: '24 ms',
 			status: 'Read plate AB 1234 XY',
-			detail: 'OpenVINO reads the license plate locally on the Intel Core i5 CPU. No GPU or cloud is needed.'
+			detail: 'The AI model reads the license plate right on the gate PC. No internet or cloud server is needed.'
 		},
 		{
 			id: 2,
@@ -35,7 +35,7 @@
 			short: 'Checks plate rules',
 			elapsed: '28 ms',
 			status: 'Plate is valid and saved locally',
-			detail: 'Checks Indonesian plate rules and saves the entry right away to local SQLite.'
+			detail: 'Checks Indonesian plate rules and saves the entry right away on the local computer.'
 		},
 		{
 			id: 3,
@@ -49,11 +49,11 @@
 		{
 			id: 4,
 			label: 'Step 5 · Screen',
-			title: 'Kiosk display',
+			title: 'Gate screen',
 			short: 'Live status for staff',
 			elapsed: '155 ms',
 			status: 'Gate is open and ready',
-			detail: 'Updates the gate PC screen with the plate number, time, and entry status.'
+			detail: 'Updates the gate monitor with the plate number, time, and entry status.'
 		}
 	];
 
@@ -102,10 +102,10 @@
 </script>
 
 <svelte:head>
-	<title>Edge ALPR and parking kiosk — Agnan Primahardika</title>
+	<title>Automatic license plate reader — Agnan Primahardika</title>
 	<meta
 		name="description"
-		content="How we replaced expensive GPU servers with a standard CPU to read license plates in 15 to 35 milliseconds, offline-first."
+		content="How we replaced expensive servers with a standard office PC to read license plates in 15 to 35 milliseconds, even without internet."
 	/>
 </svelte:head>
 
@@ -118,12 +118,12 @@
 	</a>
 
 	<header class="cs-header">
-		<p class="cs-meta">Case study · Production edge AI and desktop systems</p>
-		<h1>Reading license plates in 15 to 35 ms without a GPU</h1>
+		<p class="cs-meta">Case study · Parking gate software and computer vision</p>
+		<h1>Reading license plates in 15 to 35 ms on a standard PC</h1>
 		<p class="cs-lead">
 			Parking gates need to open fast, even at night, in the rain, or when the internet goes down.
-			I rebuilt our license plate reader and kiosk software to run on a standard office PC instead
-			of expensive GPU servers.
+			I rebuilt our license plate reader and gate software so it runs smoothly on a regular office
+			PC instead of expensive specialized servers.
 		</p>
 	</header>
 
@@ -135,8 +135,8 @@
 		</div>
 		<div class="spec-cell">
 			<span class="spec-label">Hardware needed</span>
-			<strong class="spec-value">Standard CPU</strong>
-			<span class="spec-note">Intel Core i5, no GPU required</span>
+			<strong class="spec-value">Standard office PC</strong>
+			<span class="spec-note">No expensive graphics card needed</span>
 		</div>
 		<div class="spec-cell">
 			<span class="spec-label">Reliability</span>
@@ -144,9 +144,9 @@
 			<span class="spec-note">Works even if internet drops</span>
 		</div>
 		<div class="spec-cell">
-			<span class="spec-label">Core stack</span>
-			<strong class="spec-value">Rust · OpenVINO</strong>
-			<span class="spec-note">With Tauri and local SQLite</span>
+			<span class="spec-label">Deployment</span>
+			<strong class="spec-value">Single or multi-lane</strong>
+			<span class="spec-note">Built in or shared over local network</span>
 		</div>
 	</section>
 
@@ -234,7 +234,7 @@
 	</section>
 
 	<section class="cs-section" aria-labelledby="decisions">
-		<h2 id="decisions">Key engineering decisions</h2>
+		<h2 id="decisions">Why we built it this way</h2>
 		<p class="section-intro">
 			Every choice focused on lowering hardware cost per site and preventing cars from getting
 			stuck at the gate.
@@ -242,38 +242,37 @@
 
 		<div class="decision-list">
 			<div class="decision-row">
-				<h3>Standard CPU instead of a GPU or cloud</h3>
+				<h3>A standard PC instead of expensive servers</h3>
 				<p>
-					We trimmed the AI model to focus only on license plates and compressed it to a smaller
-					format (INT8) with Intel OpenVINO. That removed the need for expensive GPU cards, cloud
-					delays, and monthly per-request fees.
+					We trimmed the AI model to focus only on license plates and made it smaller and faster.
+					That removed the need for costly graphics cards, internet delays, and monthly cloud fees.
 				</p>
 			</div>
 
 			<div class="decision-row">
-				<h3>Rust and Tauri instead of heavier desktop frameworks</h3>
+				<h3>Lightweight software built to run all day</h3>
 				<p>
-					Gate PCs run day and night on modest Linux hardware. Rust keeps memory use low and runs
-					heavy AI math on a separate background process, so the gate app and display stay
-					responsive under load.
+					Gate computers run day and night on modest hardware. We built lightweight desktop
+					software that keeps memory use low and handles heavy camera work in the background, so
+					the gate screen stays responsive under load.
 				</p>
 			</div>
 
 			<div class="decision-row">
-				<h3>Two ways to deploy: shared local service or built into the app</h3>
+				<h3>Two flexible ways to install</h3>
 				<p>
-					Larger sites run the plate reader as a lightweight Rust service (Axum) on the local
-					network, serving multiple lanes from one PC. Smaller sites run the exact same OpenVINO
-					engine directly inside the gate app with no extra server needed.
+					Busy locations can run one shared plate-reading computer on the local network to serve
+					several lanes at once. Smaller sites run everything directly inside the gate computer
+					with no extra server needed.
 				</p>
 			</div>
 
 			<div class="decision-row">
 				<h3>Save locally first, sync when online</h3>
 				<p>
-					Every entry, exit, and payment is saved in a local SQLite database right away. If a site
-					loses internet, the barrier still opens normally and data syncs once the connection
-					returns.
+					Every entry, exit, and payment is saved on the gate computer right away. If a site loses
+					internet, the barrier still opens normally and records sync automatically once the
+					connection returns.
 				</p>
 			</div>
 		</div>
@@ -283,20 +282,20 @@
 		<h2 id="problems">Real-world problems solved</h2>
 		<ul class="problem-list">
 			<li>
-				<strong>Nighttime glare and rain:</strong> Tuned plate detection and multi-frame checking so
-				headlights and wet roads do not cause wrong reads.
+				<strong>Nighttime glare and rain:</strong> Tuned plate detection so headlights and wet
+				roads do not cause wrong reads.
 			</li>
 			<li>
-				<strong>Cars waiting in line:</strong> Added confirmation across multiple frames so idling
+				<strong>Cars waiting in line:</strong> Added checks across several camera frames so idling
 				vehicles do not trigger the gate twice.
 			</li>
 			<li>
-				<strong>Indonesian plate rules:</strong> Built native format checks (Perpol No. 7/2021) to
-				catch misread characters before saving a ticket.
+				<strong>Indonesian plate rules:</strong> Built format checks based on official Indonesian
+				plate standards (Perpol No. 7/2021) to catch misread characters before saving a ticket.
 			</li>
 			<li>
-				<strong>Drop-in upgrade:</strong> Kept the same connection format (API) as the older GPU
-				service so existing sites could switch to CPU without rewriting other systems.
+				<strong>Easy drop-in upgrade:</strong> Kept the exact same connection format as the older
+				system so existing parking sites could switch without rebuilding other tools.
 			</li>
 		</ul>
 	</section>
