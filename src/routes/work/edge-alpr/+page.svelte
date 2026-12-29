@@ -24,16 +24,16 @@
 			label: 'Step 2 · AI reader',
 			title: 'Plate reader',
 			short: 'Reads plate on the PC',
-			elapsed: '24 ms',
+			elapsed: '100 ms',
 			status: 'Read plate AB 1234 XY',
-			detail: 'The AI model reads the license plate right on the gate PC. No internet or cloud server is needed.'
+			detail: 'Finds the car, crops the plate, and reads the text right on the gate PC. No internet or cloud server is needed.'
 		},
 		{
 			id: 2,
 			label: 'Step 3 · Check',
 			title: 'Validation',
 			short: 'Checks plate rules',
-			elapsed: '28 ms',
+			elapsed: '105 ms',
 			status: 'Plate is valid and saved locally',
 			detail: 'Checks Indonesian plate rules and saves the entry right away on the local computer.'
 		},
@@ -42,7 +42,7 @@
 			label: 'Step 4 · Hardware',
 			title: 'Gate and printer',
 			short: 'Opens arm and prints',
-			elapsed: '140 ms',
+			elapsed: '220 ms',
 			status: 'Barrier opening and ticket printing',
 			detail: 'Sends the open signal to the barrier gate and prints the entry ticket.'
 		},
@@ -51,7 +51,7 @@
 			label: 'Step 5 · Screen',
 			title: 'Gate screen',
 			short: 'Live status for staff',
-			elapsed: '155 ms',
+			elapsed: '235 ms',
 			status: 'Gate is open and ready',
 			detail: 'Updates the gate monitor with the plate number, time, and entry status.'
 		}
@@ -105,7 +105,7 @@
 	<title>Automatic license plate reader — Agnan Primahardika</title>
 	<meta
 		name="description"
-		content="How we replaced expensive servers with a standard office PC to read license plates in 15 to 35 milliseconds, even without internet."
+		content="How we replaced expensive servers with a standard office PC to read license plates in about 100 milliseconds end to end, even without internet."
 	/>
 </svelte:head>
 
@@ -119,7 +119,7 @@
 
 	<header class="cs-header">
 		<p class="cs-meta">Case study · Parking gate software and computer vision</p>
-		<h1>Reading license plates in 15 to 35 ms on a standard PC</h1>
+		<h1>Reading license plates in about 100 ms on a standard PC</h1>
 		<p class="cs-lead">
 			Parking gates need to open fast, even at night, in the rain, or when the internet goes down.
 			I rebuilt our license plate reader and gate software so it runs smoothly on a regular office
@@ -130,8 +130,8 @@
 	<section class="spec-strip" aria-label="Key results">
 		<div class="spec-cell">
 			<span class="spec-label">Reading speed</span>
-			<strong class="spec-value">15 to 35 ms</strong>
-			<span class="spec-note">Faster than a blink of an eye</span>
+			<strong class="spec-value">About 100 ms</strong>
+			<span class="spec-note">Full photo-to-plate read, faster than a blink</span>
 		</div>
 		<div class="spec-cell">
 			<span class="spec-label">Hardware needed</span>
