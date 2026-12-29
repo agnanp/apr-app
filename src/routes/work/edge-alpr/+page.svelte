@@ -105,7 +105,7 @@
 	<title>Automatic license plate reader — Agnan Primahardika</title>
 	<meta
 		name="description"
-		content="How we replaced expensive servers with a standard office PC to read license plates in about 100 milliseconds end to end, even without internet."
+		content="How I replaced expensive servers with a standard office PC to read license plates in about 100 milliseconds end to end, even without internet."
 	/>
 </svelte:head>
 
@@ -131,12 +131,12 @@
 		<div class="spec-cell">
 			<span class="spec-label">Reading speed</span>
 			<strong class="spec-value">About 100 ms</strong>
-			<span class="spec-note">Full photo-to-plate read, faster than a blink</span>
+			<span class="spec-note">One-tenth of a second, faster than a blink</span>
 		</div>
 		<div class="spec-cell">
 			<span class="spec-label">Hardware needed</span>
 			<strong class="spec-value">Standard office PC</strong>
-			<span class="spec-note">No expensive graphics card needed</span>
+			<span class="spec-note">No extra graphics card</span>
 		</div>
 		<div class="spec-cell">
 			<span class="spec-label">Reliability</span>
@@ -234,7 +234,7 @@
 	</section>
 
 	<section class="cs-section" aria-labelledby="decisions">
-		<h2 id="decisions">Why we built it this way</h2>
+		<h2 id="decisions">Why I built it this way</h2>
 		<p class="section-intro">
 			Every choice focused on lowering hardware cost per site and preventing cars from getting
 			stuck at the gate.
@@ -244,7 +244,7 @@
 			<div class="decision-row">
 				<h3>A standard PC instead of expensive servers</h3>
 				<p>
-					We trimmed the AI model to focus only on license plates and made it smaller and faster.
+					I trimmed the AI model to focus only on license plates and made it smaller and faster.
 					That removed the need for costly graphics cards, internet delays, and monthly cloud fees.
 				</p>
 			</div>
@@ -252,9 +252,9 @@
 			<div class="decision-row">
 				<h3>Lightweight software built to run all day</h3>
 				<p>
-					Gate computers run day and night on modest hardware. We built lightweight desktop
-					software that keeps memory use low and handles heavy camera work in the background, so
-					the gate screen stays responsive under load.
+					Gate computers run day and night on modest hardware. The software keeps memory use low and
+					handles camera work in the background. That keeps the gate screen responsive even during
+					rush hour.
 				</p>
 			</div>
 
@@ -291,7 +291,7 @@
 			</li>
 			<li>
 				<strong>Indonesian plate rules:</strong> Built format checks based on official Indonesian
-				plate standards (Perpol No. 7/2021) to catch misread characters before saving a ticket.
+				plate standards to catch misread characters before saving a ticket.
 			</li>
 			<li>
 				<strong>Easy drop-in upgrade:</strong> Kept the exact same connection format as the older
