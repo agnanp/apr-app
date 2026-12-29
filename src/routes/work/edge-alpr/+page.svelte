@@ -427,6 +427,11 @@
 		margin-bottom: 1.75rem;
 	}
 
+	.sim-header > div {
+		flex: 1 1 24rem;
+		min-width: 0;
+	}
+
 	.sim-btn {
 		display: inline-flex;
 		align-items: center;
@@ -456,6 +461,7 @@
 	.step-track {
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
+		align-items: stretch;
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -463,13 +469,14 @@
 
 	.step-item {
 		display: flex;
-		align-items: center;
+		align-items: stretch;
 		min-width: 0;
 	}
 
 	.step-card {
 		flex: 1;
 		min-width: 0;
+		height: 100%;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -528,7 +535,8 @@
 
 	.step-connector {
 		position: relative;
-		width: 1.35rem;
+		align-self: center;
+		width: 1.15rem;
 		height: 2px;
 		flex-shrink: 0;
 		overflow: hidden;
