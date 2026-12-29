@@ -63,14 +63,8 @@
 		<a class="brand" href="/" aria-label="Agnan Primahardika — Home">
 			<svg class="brand-logo" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
 				<rect width="32" height="32" rx="8" class="logo-bg" />
-				<g class="logo-frame" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-					<path d="M6.5 10.5V6.5H10.5" />
-					<path d="M21.5 6.5H25.5V10.5" />
-					<path d="M6.5 21.5V25.5H10.5" />
-					<path d="M21.5 25.5H25.5V21.5" />
-				</g>
-				<path class="logo-glyph" d="M10.75 22.25L16 9.75L21.25 22.25" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
-				<circle class="logo-dot" cx="16" cy="18.25" r="1.75" />
+				<path class="logo-glyph" d="M9.5 23.5L16 8.5L22.5 23.5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+				<circle class="logo-dot" cx="16" cy="18.75" r="2.1" />
 			</svg>
 			<span class="brand-name">Agnan</span>
 		</a>
@@ -267,11 +261,6 @@
 
 	.logo-bg {
 		fill: var(--accent);
-	}
-
-	.logo-frame {
-		stroke: var(--accent-fg);
-		opacity: 0.52;
 	}
 
 	.logo-glyph {
