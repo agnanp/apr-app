@@ -290,8 +290,9 @@
 				plate standards to catch misread characters before saving a ticket.
 			</li>
 			<li>
-				<strong>Rush-hour traffic spikes:</strong> When many cars arrive at once, stale or timed-out
-				requests are skipped automatically so the gate queue never piles up or freezes.
+				<strong>Expensive, hot gate PCs:</strong> Before shrinking the AI model, each parking site
+				needed a costly graphics-card PC that drew extra power and ran hot in small outdoor booths.
+				Now a compact office PC handles the job.
 			</li>
 		</ul>
 	</section>
