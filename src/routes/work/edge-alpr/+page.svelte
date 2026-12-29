@@ -16,8 +16,8 @@
 			title: 'Gate camera',
 			short: 'Captures car at lane',
 			elapsed: '0 ms',
-			status: 'Vehicle detected at lane',
-			detail: 'Entry camera captures a clear frame as the car pulls up to the gate.'
+			status: 'Vehicle detected at the lane',
+			detail: 'The entry camera captures a clear frame as the car pulls up to the gate.'
 		},
 		{
 			id: 1,
@@ -26,16 +26,16 @@
 			short: 'OpenVINO on CPU',
 			elapsed: '24 ms',
 			status: 'Read plate AB 1234 XY',
-			detail: 'OpenVINO reads the license plate locally on the Intel Core i5 CPU — no GPU or cloud.'
+			detail: 'OpenVINO reads the license plate locally on the Intel Core i5 CPU. No GPU or cloud is needed.'
 		},
 		{
 			id: 2,
 			label: 'Step 3 · Check',
 			title: 'Validation',
-			short: 'Plate rules and SQLite',
+			short: 'Checks plate rules',
 			elapsed: '28 ms',
-			status: 'Valid format · Saved offline',
-			detail: 'Checks Indonesian plate rules and saves the entry immediately to local SQLite.'
+			status: 'Plate is valid and saved locally',
+			detail: 'Checks Indonesian plate rules and saves the entry right away to local SQLite.'
 		},
 		{
 			id: 3,
@@ -43,8 +43,8 @@
 			title: 'Gate and printer',
 			short: 'Opens arm and prints',
 			elapsed: '140 ms',
-			status: 'Barrier opening · Ticket printed',
-			detail: 'Sends the open signal to the gate relay and prints the entry ticket over serial.'
+			status: 'Barrier opening and ticket printing',
+			detail: 'Sends the open signal to the barrier gate and prints the entry ticket.'
 		},
 		{
 			id: 4,
@@ -52,8 +52,8 @@
 			title: 'Kiosk display',
 			short: 'Live status for staff',
 			elapsed: '155 ms',
-			status: 'Gate open · Ready for next car',
-			detail: 'Updates the gate PC display with the plate, timestamp, and entry status.'
+			status: 'Gate is open and ready',
+			detail: 'Updates the gate PC screen with the plate number, time, and entry status.'
 		}
 	];
 
@@ -174,7 +174,7 @@
 						<path d="M8 5.14v14l11-7-11-7Z" />
 					{/if}
 				</svg>
-				<span>{isRunning ? 'Running…' : hasCompleted ? 'Replay simulation' : 'Simulate car arrival'}</span>
+				<span>{isRunning ? 'Simulating…' : hasCompleted ? 'Replay simulation' : 'Simulate car arrival'}</span>
 			</button>
 		</div>
 
@@ -213,7 +213,8 @@
 						<span class="time-chip">{current.elapsed} local</span>
 					</div>
 					<p class="telemetry-status">
-						<strong>{current.status}</strong> — {current.detail}
+						<span class="telemetry-headline">{current.status}.</span>
+						<span>{current.detail}</span>
 					</p>
 				</div>
 
@@ -628,12 +629,15 @@
 
 	.telemetry-status {
 		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
 		font-size: 0.9rem;
 		color: var(--text-muted);
 		line-height: 1.5;
 	}
 
-	.telemetry-status strong {
+	.telemetry-headline {
 		color: var(--text);
 		font-weight: 600;
 	}
