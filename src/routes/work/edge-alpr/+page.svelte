@@ -26,16 +26,16 @@
 			short: 'Reads plate on the PC',
 			elapsed: '100 ms',
 			status: 'Read plate AB 1234 XY',
-			detail: 'Finds the car, crops the plate, and reads the text right on the gate PC. No internet or cloud server is needed.'
+			detail: 'Finds the car, crops the plate, and reads the text right on the gate PC. It needs no internet or cloud server.'
 		},
 		{
 			id: 2,
 			label: 'Step 3 · Check',
-			title: 'Validation',
+			title: 'Plate check',
 			short: 'Checks plate rules',
 			elapsed: '105 ms',
 			status: 'Plate is valid and saved locally',
-			detail: 'Checks Indonesian plate rules and saves the entry right away on the local computer.'
+			detail: 'Checks Indonesian plate rules and saves the entry right away on the gate PC.'
 		},
 		{
 			id: 3,
@@ -121,9 +121,9 @@
 		<p class="cs-meta">Case study · Parking gate software and computer vision</p>
 		<h1>Reading license plates in about 100 ms on a standard PC</h1>
 		<p class="cs-lead">
-			Parking gates need to open fast, even at night, in the rain, or when the internet goes down.
-			I rebuilt our license plate reader and gate software so it runs smoothly on a regular office
-			PC instead of expensive specialized servers.
+			Parking gates need to open fast, even during rush hour or when the internet goes down.
+			I rebuilt the license plate reader and gate software to run on a standard office PC
+			instead of expensive servers.
 		</p>
 	</header>
 
@@ -141,12 +141,12 @@
 		<div class="spec-cell">
 			<span class="spec-label">Reliability</span>
 			<strong class="spec-value">100% offline</strong>
-			<span class="spec-note">Works even if internet drops</span>
+			<span class="spec-note">Works even if the internet drops</span>
 		</div>
 		<div class="spec-cell">
-			<span class="spec-label">Deployment</span>
+			<span class="spec-label">Site setup</span>
 			<strong class="spec-value">Single or multi-lane</strong>
-			<span class="spec-note">Built in or shared over local network</span>
+			<span class="spec-note">Built in or shared over a local network</span>
 		</div>
 	</section>
 
@@ -244,8 +244,8 @@
 			<div class="decision-row">
 				<h3>A standard PC instead of expensive servers</h3>
 				<p>
-					I trimmed the AI model to focus only on license plates and made it smaller and faster.
-					That removed the need for costly graphics cards, internet delays, and monthly cloud fees.
+					I trimmed the AI model to focus only on license plates so it runs right on the gate PC.
+					That removes costly graphics cards, internet delays, and monthly cloud fees.
 				</p>
 			</div>
 
@@ -270,9 +270,9 @@
 			<div class="decision-row">
 				<h3>Save locally first, sync when online</h3>
 				<p>
-					Every entry, exit, and payment is saved on the gate computer right away. If a site loses
-					internet, the barrier still opens normally and records sync automatically once the
-					connection returns.
+					The gate PC saves every entry, exit, and payment right away. If a site loses internet,
+					the barrier still opens normally and records sync automatically once the connection
+					returns.
 				</p>
 			</div>
 		</div>
@@ -282,17 +282,17 @@
 		<h2 id="problems">Real-world problems solved</h2>
 		<ul class="problem-list">
 			<li>
-				<strong>Cars waiting in line:</strong> Added checks across several camera frames so idling
-				vehicles do not trigger the gate twice.
+				<strong>Cars waiting in line:</strong> I added checks across several camera frames so
+				waiting cars do not trigger the gate twice.
 			</li>
 			<li>
-				<strong>Indonesian plate rules:</strong> Built format checks based on official Indonesian
-				plate standards to catch misread characters before saving a ticket.
+				<strong>Indonesian plate rules:</strong> I built format checks from official Indonesian
+				plate standards to catch wrong letters or numbers before saving a ticket.
 			</li>
 			<li>
-				<strong>Expensive, hot gate PCs:</strong> Before shrinking the AI model, each parking site
-				needed a costly graphics-card PC that drew extra power and ran hot in small outdoor booths.
-				Now a compact office PC handles the job.
+				<strong>Expensive, hot gate PCs:</strong> Older setups needed a costly graphics-card PC at
+				every gate. Those machines drew heavy power and ran hot inside small outdoor booths.
+				Shrinking the AI model let a cool, compact office PC take over.
 			</li>
 		</ul>
 	</section>
