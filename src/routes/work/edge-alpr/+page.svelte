@@ -290,8 +290,8 @@
 				plate standards to catch misread characters before saving a ticket.
 			</li>
 			<li>
-				<strong>Easy drop-in upgrade:</strong> Kept the exact same connection format as the older
-				system so existing parking sites could switch without rebuilding other tools.
+				<strong>Rush-hour traffic spikes:</strong> When many cars arrive at once, stale or timed-out
+				requests are skipped automatically so the gate queue never piles up or freezes.
 			</li>
 		</ul>
 	</section>
