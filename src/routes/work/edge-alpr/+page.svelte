@@ -282,17 +282,13 @@
 		<h2 id="problems">Real-world problems solved</h2>
 		<ul class="problem-list">
 			<li>
-				<strong>Cars waiting in line:</strong> I added checks across several camera frames so
-				waiting cars do not trigger the gate twice.
+				<strong>Expensive, hot site servers:</strong> Older sites needed a dedicated server with a
+				costly graphics card just to read license plates. That extra machine added upfront cost,
+				heat, and power draw. Shrinking the AI model let a standard office PC handle the job.
 			</li>
 			<li>
 				<strong>Indonesian plate rules:</strong> I built format checks from official Indonesian
 				plate standards to catch wrong letters or numbers before saving a ticket.
-			</li>
-			<li>
-				<strong>Expensive, hot gate PCs:</strong> Older setups needed a costly graphics-card PC at
-				every gate. Those machines drew heavy power and ran hot inside small outdoor booths.
-				Shrinking the AI model let a cool, compact office PC take over.
 			</li>
 		</ul>
 	</section>
